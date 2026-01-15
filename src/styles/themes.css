@@ -1,0 +1,133 @@
+:root {
+  --spacing-unit: 8px;
+
+  /* Transition durations - optimized for 60fps */
+  --transition-duration: 250ms;
+  --transition-fast: 150ms;
+  --transition-slow: 350ms;
+
+  /* Easing functions - cubic-out for smooth deceleration */
+  --transition-easing: cubic-bezier(0.4, 0, 0.2, 1); /* ease-out */
+  --transition-easing-in: cubic-bezier(0.4, 0, 1, 1); /* ease-in */
+  --transition-easing-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55); /* bounce */
+  --transition-easing-smooth: cubic-bezier(0.16, 1, 0.3, 1); /* smooth */
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+}
+
+[data-theme='dark'] {
+  --bg-primary: #0B1B2B;
+  --bg-secondary: #132433;
+  --bg-tertiary: #1B2F42;
+  --bg-hover: #233A50;
+  --bg-elevated: #1B2F42;
+
+  --text-primary: #F5F5F5;
+  --text-secondary: #B8C5D0;
+  --text-tertiary: #8A99A8;
+  --text-inverse: #0B1B2B;
+
+  --accent-primary: #5DD4D4;
+  --accent-secondary: #4FC4C4;
+  --accent-hover: #6FE4E4;
+
+  --border-primary: #2A3F54;
+  --border-secondary: #1F3244;
+
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --error: #F87171;
+  --info: #60A5FA;
+
+  --overlay: rgba(11, 27, 43, 0.75);
+}
+
+[data-theme='light'] {
+  --bg-primary: #FFEDE6;
+  --bg-secondary: #FFF5F0;
+  --bg-tertiary: #FFFFFF;
+  --bg-hover: #FFE5DB;
+  --bg-elevated: #FFFFFF;
+
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A4A;
+  --text-tertiary: #7A7A7A;
+  --text-inverse: #FFFFFF;
+
+  --accent-primary: #FF9B7A;
+  --accent-secondary: #FF8B66;
+  --accent-hover: #FFAB8E;
+
+  --border-primary: #FFD4C4;
+  --border-secondary: #FFE5DB;
+
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --info: #3B82F6;
+
+  --overlay: rgba(255, 237, 230, 0.75);
+}
+
+/*
+ * Global transitions - optimized for 60fps performance
+ * Using color and background-color properties for theme transitions
+ * Transform and opacity are GPU-accelerated and should be used in specific components
+ */
+* {
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--transition-duration);
+  transition-timing-function: var(--transition-easing);
+}
+
+/*
+ * Hardware acceleration hint for elements that will animate
+ * Applied automatically to interactive elements
+ */
+button,
+a,
+input,
+textarea,
+select {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
